@@ -1,6 +1,9 @@
 variables:
   INTEGRITY_CHECKER_DIR: "/tmp/integrity-checker"
   INTEGRITY_CHECKER_BIN: "${INTEGRITY_CHECKER_DIR}/bin/dependencies"
+  # Composer version constraint of run_as_root/integrity-checker, e.g. "1.3.1" or "^1.3".
+  # Empty installs the latest development version (dev-main).
+  INTEGRITY_CHECKER_VERSION: ""
   MAGENTO_DIR: "."
   INTEGRITY_CHECKER_DIR_TO_ANALYZE: "app/code/*"
 
@@ -10,7 +13,7 @@ variables:
   allow_failure: false
   script:
     - git fetch -vp # fetch branch refs so changed files can be compiled
-    - composer create-project run_as_root/integrity-checker ${INTEGRITY_CHECKER_DIR} --stability=dev --remove-vcs
+    - composer create-project run_as_root/integrity-checker ${INTEGRITY_CHECKER_DIR} ${INTEGRITY_CHECKER_VERSION} --stability=dev --remove-vcs
     - $INTEGRITY_CHECKER_BIN $MAGENTO_DIR $INTEGRITY_CHECKER_DIR_TO_ANALYZE
   artifacts:
     expire_in: 30m
