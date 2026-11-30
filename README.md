@@ -154,6 +154,23 @@ include:
   - remote: 'https://raw.githubusercontent.com/run-as-root/gitlab-pipeline-templates/master/magento2/integrity-checker.yml'
 ```
 
+Set `INTEGRITY_CHECKER_VERSION` to a Composer version constraint of
+[run_as_root/integrity-checker](https://github.com/run-as-root/Magento-2-Dependency-Checker/releases), e.g. `1.3.1` or
+`^1.3`, to choose the release the step installs. It is empty by default, which installs the latest development version
+(`dev-main`).
+
+New releases of the integrity checker may detect dependencies that older releases missed, so an unpinned step can start
+failing without any change in your project. To keep your pipeline reproducible, pin the integrity checker version and
+also pin the template include itself to a commit SHA (or tag) instead of `master`, then update both deliberately:
+
+```yaml
+variables:
+  INTEGRITY_CHECKER_VERSION: "1.3.1"
+
+include:
+  - remote: 'https://raw.githubusercontent.com/run-as-root/gitlab-pipeline-templates/<commit-sha>/magento2/integrity-checker.yml'
+```
+
 ### Deployment Sentry Release
 
 This step is a deployment step that creates release and deployment in Sentry service and sends release's commits information.
