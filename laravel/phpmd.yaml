@@ -11,10 +11,10 @@ variables:
       - "**/*.php"
   allow_failure: true
   script:
-    - composer create-project phpmd/phpmd /tmp/phpmd
+    - composer create-project 'phpmd/phpmd:3.0.0' /tmp/phpmd
     - mkdir -p reports
-    - for dir in $LINT_DIRS; do mkdir -p reports/phpmd/${dir}; done;
-    - for dir in $LINT_DIRS; do php /tmp/phpmd/src/bin/phpmd $dir html cleancode,codesize,design,unusedcode --reportfile reports/${dir}/phpmd-report.html --ignore-violations-on-exit; done;
+    - for dir in $LINT_DIRS; do mkdir -p reports/${dir}; done
+    - for dir in $LINT_DIRS; do php /tmp/phpmd/bin/phpmd analyze $dir --quiet --no-progress --format html --ruleset cleancode --ruleset codesize --ruleset design --ruleset unusedcode --reportfile-html reports/${dir}/phpmd-report.html --ignore-violations-on-exit || exit 1; done
   artifacts:
     paths:
       - reports
